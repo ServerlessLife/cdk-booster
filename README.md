@@ -198,7 +198,7 @@ The transpiled code runs in Node.js worker threads. The injected code enables th
 
 3. **Lambda handlers bundling**
 
-All Lambda TypeScript/JavaScript code is bundled simultaneously using ESBuild's multiple entry points feature. This approach is what provides the significant speed improvement. Bundled assets are placed in the `cdk.out/bundling-temp-*` folders for CDK to consume.
+All Lambda TypeScript/JavaScript code is bundled simultaneously using ESBuild's multiple entry points feature. This approach is what provides the significant speed improvement. Bundled assets are placed in the bundling temp folders in `cdk.out` (`bundling-temp-*`, or `asset.*` with CDK 2.278+) for CDK to consume.
 
 4. **Standard CDK Execution**
 

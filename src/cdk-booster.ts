@@ -253,7 +253,7 @@ async function bundle(lambdasEsBuildCommands: LambdaBundle[]) {
 }
 
 /**
- * Copy built files from esbuild output to the cdk.out/bundling-temp-* folders
+ * Copy built files from esbuild output to the bundling temp folders in cdk.out
  * @param lambdasEsBuildCommands - Array of Lambda bundle configurations
  * @param outputs - esbuild metafile outputs mapping
  */
@@ -478,7 +478,7 @@ async function deleteBundlingTempFolders(): Promise<void> {
     await Promise.all(
       bundlingTempFolders.map(async (folder) => {
         const folderPath = path.join(cdkOutFolder, folder);
-        if (folder.startsWith('bundling-temp-')) {
+        if (isBundlingTempFolder(folder)) {
           Logger.verbose(`Deleting bundling temp folder: ${folderPath}`);
           await fs.rm(folderPath, { recursive: true, force: true });
         }
@@ -497,7 +497,20 @@ async function deleteBundlingTempFolders(): Promise<void> {
 }
 
 /**
- * Recreate bundling-temp-*** folders in the cdk.out folder
+ * Check if a folder in cdk.out is a leftover bundling temp folder
+ * - CDK ≤2.277: bundling-temp-<key>
+ * - CDK 2.278+: asset.<key>-building
+ * @param folder - Folder name
+ */
+function isBundlingTempFolder(folder: string) {
+  return (
+    folder.startsWith('bundling-temp-') ||
+    (folder.startsWith('asset.') && folder.endsWith('-building'))
+  );
+}
+
+/**
+ * Recreate bundling temp folders in the cdk.out folder
  * @param lambdasEsBuildCommands
  */
 async function recreateBundlingTempFolders(
@@ -869,18 +882,20 @@ async function compileCdk({
             path.join('aws-cdk-lib', 'core', 'lib', 'asset-staging.'),
           )
         ) {
-          const codeToFind = 'if(fs().existsSync(bundleDir))return;';
+          // CDK ≤2.277 has bundle(options,bundleDir), which returns early when the
+          // bundle folder (cdk.out/bundling-temp-*) already exists.
+          const codeToFindLegacy = 'if(fs().existsSync(bundleDir))return;';
+          // CDK 2.278+ replaced it with bundleToTempDir(options,assetHash), which
+          // always bundles into cdk.out/asset.<key>-building and returns that folder.
+          // The caller then renames it to the final cdk.out/asset.<hash> folder.
+          const codeToFindModern =
+            'bundleToTempDir(options,assetHash){const tempDir=path().resolve(this.assetOutdir,`asset.${assetHash??this.deduplicationKey}-building`);';
 
-          if (!contents.includes(codeToFind)) {
-            throw new Error(
-              `Can not find '${codeToFind.substring(0, 30)}...' in ${args.path}`,
-            );
-          }
-
-          // Inject code to get the file path of the Lambda function and CDK hierarchy
-          contents = contents.replace(
-            codeToFind,
-            `
+          if (contents.includes(codeToFindLegacy)) {
+            // Inject code to skip bundling when the function was prebundled
+            contents = contents.replace(
+              codeToFindLegacy,
+              `
             if (process.env.CDK_BOOSTER_SKIP === 'true') {
               console.log('[🚀 CDK Booster]', "Skipping asset bundling");
               return;
@@ -895,7 +910,30 @@ async function compileCdk({
               console.error('[🚀 CDK Booster]', "🚨 Function " + options.relativeEntryPath + " was not prebundled");
             }
             `,
-          );
+            );
+          } else if (contents.includes(codeToFindModern)) {
+            // CDK Booster places prebundled code in the temp folder path without
+            // the '-building' suffix. Hand that folder to CDK instead of bundling;
+            // CDK hashes it and moves it to the final asset folder.
+            contents = contents.replace(
+              codeToFindModern,
+              codeToFindModern +
+                `
+            if (process.env.CDK_BOOSTER_INSPECT !== 'true') {
+              const __prebundledDir = tempDir.slice(0, -'-building'.length);
+              if (fs().existsSync(__prebundledDir) && !fs_1().FileSystem.isEmpty(__prebundledDir)) {
+                console.log('[🚀 CDK Booster]', "😀 Function " + options.relativeEntryPath + " was prebundled");
+                return __prebundledDir;
+              }
+              console.error('[🚀 CDK Booster]', "🚨 Function " + options.relativeEntryPath + " was not prebundled");
+            }
+            `,
+            );
+          } else {
+            throw new Error(
+              `Can not find AssetStaging bundling injection anchor (legacy '${codeToFindLegacy.substring(0, 30)}...' or bundleToTempDir) in ${args.path}`,
+            );
+          }
 
           Logger.verbose(`Injected code into ${args.path}`);
         }
