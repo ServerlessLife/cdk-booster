@@ -62,7 +62,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@tsconfig/node22": "^22.0.7",
+    "@tsconfig/node26": "^26.0.2",
     "@types/eslint-config-prettier": "^6.11.3",
     "@types/node": "^26.6.11",
     "aws-cdk": "2.1149.0",

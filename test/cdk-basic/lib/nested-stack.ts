@@ -19,7 +19,7 @@ export class NestedStack extends cdk.NestedStack {
       {
         entry: 'services/nestedStackHandler/lambda.ts',
         handler: 'lambdaHandler',
-        runtime: lambda.Runtime.NODEJS_22_X,
+        runtime: lambda.Runtime.NODEJS_26_X,
         bundling: {
           commandHooks: {
             beforeBundling(): string[] {

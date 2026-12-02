@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "commonjs",
   "devDependencies": {
-    "@tsconfig/node20": "^20.1.11"
+    "@tsconfig/node26": "^26.0.2"
   },
   "dependencies": {
     "@aws-sdk/client-sts": "^3.1179.0"

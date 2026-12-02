@@ -16,7 +16,7 @@
     "destroy": "cdk destroy --all -c environment=test --force"
   },
   "devDependencies": {
-    "@tsconfig/node22": "^22.0.7",
+    "@tsconfig/node26": "^26.0.2",
     "@types/adm-zip": "^0.6.0",
     "@types/aws-lambda": "^8.10.164",
     "@types/node": "26.6.11",

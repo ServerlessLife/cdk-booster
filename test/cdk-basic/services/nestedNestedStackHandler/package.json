@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "devDependencies": {
-    "@tsconfig/node22": "^22.0.7"
+    "@tsconfig/node26": "^26.0.2"
   },
   "dependencies": {
     "@aws-sdk/client-sts": "^3.1179.0"

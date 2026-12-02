@@ -17,7 +17,7 @@ export class NestedNestedStack extends cdk.NestedStack {
       {
         entry: 'services/nestedNestedStackHandler/lambda.ts',
         handler: 'lambdaHandler',
-        runtime: lambda.Runtime.NODEJS_22_X,
+        runtime: lambda.Runtime.NODEJS_26_X,
         description: 'Lambda function in nested nested stack',
         bundling: {
           format: lambda_nodejs.OutputFormat.ESM,
