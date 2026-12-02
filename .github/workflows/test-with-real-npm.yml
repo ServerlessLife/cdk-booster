@@ -44,6 +44,17 @@ jobs:
       constructs: '^10.6.0'
     secrets: inherit
 
+  test_global_aws_cdk_lib_2_277_0:
+    uses: ./.github/workflows/common-test.yml
+    needs: test_global_aws_cdk_lib_2_261_0
+    with:
+      mode: global
+      version: ${{ inputs.version }}
+      awsCdk: '2.1148.1'
+      awsCdkLib: '2.277.0'
+      constructs: '^10.6.0'
+    secrets: inherit
+
   test_local:
     uses: ./.github/workflows/common-test.yml
     with:
@@ -70,5 +81,16 @@ jobs:
       version: ${{ inputs.version }}
       awsCdk: '2.1130.0'
       awsCdkLib: '2.261.0'
+      constructs: '^10.6.0'
+    secrets: inherit
+
+  test_local_aws_cdk_lib_2_277_0:
+    uses: ./.github/workflows/common-test.yml
+    needs: test_local_aws_cdk_lib_2_261_0
+    with:
+      mode: local
+      version: ${{ inputs.version }}
+      awsCdk: '2.1148.1'
+      awsCdkLib: '2.277.0'
       constructs: '^10.6.0'
     secrets: inherit
