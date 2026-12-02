@@ -8,7 +8,7 @@ export default [
   {
     ignores: [
       '**/dist/**',
-      '**/cdk.out/**',
+      '**/cdk.out*/**',
       '**/.cdk-booster/**',
       '**/.serverless/**',
       '**/.aws-sam/**',

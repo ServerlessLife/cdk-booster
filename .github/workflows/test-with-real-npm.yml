@@ -31,6 +31,7 @@ jobs:
       awsCdk: '2.1106.1'
       awsCdkLib: '2.239.0'
       constructs: '^10.5.1'
+      lambdaRuntime: 'nodejs24.x'
     secrets: inherit
 
   test_global_aws_cdk_lib_2_261_0:
@@ -42,6 +43,7 @@ jobs:
       awsCdk: '2.1130.0'
       awsCdkLib: '2.261.0'
       constructs: '^10.6.0'
+      lambdaRuntime: 'nodejs24.x'
     secrets: inherit
 
   test_global_aws_cdk_lib_2_277_0:
@@ -53,6 +55,7 @@ jobs:
       awsCdk: '2.1148.1'
       awsCdkLib: '2.277.0'
       constructs: '^10.6.0'
+      lambdaRuntime: 'nodejs24.x'
     secrets: inherit
 
   test_local:
@@ -71,6 +74,7 @@ jobs:
       awsCdk: '2.1106.1'
       awsCdkLib: '2.239.0'
       constructs: '^10.5.1'
+      lambdaRuntime: 'nodejs24.x'
     secrets: inherit
 
   test_local_aws_cdk_lib_2_261_0:
@@ -82,6 +86,7 @@ jobs:
       awsCdk: '2.1130.0'
       awsCdkLib: '2.261.0'
       constructs: '^10.6.0'
+      lambdaRuntime: 'nodejs24.x'
     secrets: inherit
 
   test_local_aws_cdk_lib_2_277_0:
@@ -93,4 +98,5 @@ jobs:
       awsCdk: '2.1148.1'
       awsCdkLib: '2.277.0'
       constructs: '^10.6.0'
+      lambdaRuntime: 'nodejs24.x'
     secrets: inherit

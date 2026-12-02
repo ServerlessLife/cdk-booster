@@ -6,6 +6,7 @@ import * as ec2 from 'aws-cdk-lib/aws-ec2';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
 import * as path from 'path';
+import { lambdaRuntime } from './runtime';
 import { NestedStack } from './nested-stack';
 
 export class CdkbasicStack extends cdk.Stack {
@@ -24,7 +25,7 @@ export class CdkbasicStack extends cdk.Stack {
         // a different way to get the path
         entry: path.join(__dirname, '../services/testTsCommonJs/lambda.ts'),
         handler: 'lambdaHandler',
-        runtime: lambda.Runtime.NODEJS_26_X,
+        runtime: lambdaRuntime,
         //logRetention: log.RetentionDays.ONE_DAY,
         bundling: {
           environment: {
@@ -56,7 +57,7 @@ export class CdkbasicStack extends cdk.Stack {
       {
         entry: 'services/testTsEsModule/lambda.ts',
         handler: 'lambdaHandler',
-        runtime: lambda.Runtime.NODEJS_26_X,
+        runtime: lambdaRuntime,
         //logRetention: log.RetentionDays.ONE_DAY,
         bundling: {
           format: lambda_nodejs.OutputFormat.ESM,
@@ -84,7 +85,7 @@ export class CdkbasicStack extends cdk.Stack {
       {
         entry: 'services/testTsEsModule/lambda.ts',
         handler: 'lambdaHandler',
-        runtime: lambda.Runtime.NODEJS_26_X,
+        runtime: lambdaRuntime,
         //logRetention: log.RetentionDays.ONE_DAY,
         bundling: {
           format: lambda_nodejs.OutputFormat.ESM,
@@ -111,7 +112,7 @@ export class CdkbasicStack extends cdk.Stack {
       {
         entry: 'services/testJsCommonJs/lambda.js',
         handler: 'lambdaHandler',
-        runtime: lambda.Runtime.NODEJS_26_X,
+        runtime: lambdaRuntime,
         environment: {
           TEST: 'TEST',
         },
@@ -143,7 +144,7 @@ export class CdkbasicStack extends cdk.Stack {
     );
 
     const functionInlineCode = new lambda.Function(this, 'TestInlineCode', {
-      runtime: lambda.Runtime.NODEJS_26_X,
+      runtime: lambdaRuntime,
       handler: 'index.lambdaHandler',
       code: lambda.Code.fromInline(`
             const { STSClient, GetCallerIdentityCommand } = require('@aws-sdk/client-sts');

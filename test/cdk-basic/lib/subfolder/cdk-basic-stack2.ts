@@ -1,8 +1,8 @@
 import * as cdk from 'aws-cdk-lib';
 import { Construct } from 'constructs';
 import * as lambda_nodejs from 'aws-cdk-lib/aws-lambda-nodejs';
-import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as path from 'path';
+import { lambdaRuntime } from '../runtime';
 
 export class CdkbasicStack2 extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
@@ -15,7 +15,7 @@ export class CdkbasicStack2 extends cdk.Stack {
       {
         entry: path.join(__dirname, '../../services/testJsEsModule/lambda.js'),
         handler: 'lambdaHandler',
-        runtime: lambda.Runtime.NODEJS_26_X,
+        runtime: lambdaRuntime,
         //logRetention: log.RetentionDays.ONE_DAY,
         bundling: {
           format: lambda_nodejs.OutputFormat.ESM,

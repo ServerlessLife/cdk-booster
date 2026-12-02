@@ -28,6 +28,11 @@ on:
         type: string
         required: false
         default: ''
+      lambdaRuntime:
+        description: 'Lambda runtime for test functions (e.g. nodejs24.x), so older aws-cdk-lib versions can be tested with a matching runtime. Leave empty for the default (see test/cdk-basic/lib/runtime.ts).'
+        type: string
+        required: false
+        default: ''
 
 permissions:
   id-token: write
@@ -36,6 +41,7 @@ permissions:
 env:
   REAL_NPM: ${{ inputs.mode == 'global' || inputs.mode == 'local' }}
   node_version: 26
+  LAMBDA_RUNTIME: ${{ inputs.lambdaRuntime }}
 
 jobs:
   test-cdk-basic:
