@@ -1,9 +1,9 @@
 import * as cdk from 'aws-cdk-lib';
 import { Construct } from 'constructs';
 import * as lambda_nodejs from 'aws-cdk-lib/aws-lambda-nodejs';
-import * as lambda from 'aws-cdk-lib/aws-lambda';
 import { NestedNestedStack } from './nested-nested-stack';
 import * as path from 'path';
+import { lambdaRuntime } from './runtime';
 
 export class NestedStack extends cdk.NestedStack {
   public readonly nestedFunction: lambda_nodejs.NodejsFunction;
@@ -19,7 +19,7 @@ export class NestedStack extends cdk.NestedStack {
       {
         entry: 'services/nestedStackHandler/lambda.ts',
         handler: 'lambdaHandler',
-        runtime: lambda.Runtime.NODEJS_22_X,
+        runtime: lambdaRuntime,
         bundling: {
           commandHooks: {
             beforeBundling(): string[] {
